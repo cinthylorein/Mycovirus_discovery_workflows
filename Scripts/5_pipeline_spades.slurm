@@ -5,6 +5,7 @@
 #SBATCH --time=24:00:00
 
 ## mem is a concenr here, be carful depending of your job
+## If you are running on Nesi, yo can ask for more time
 
 set -euo pipefail
 set -x

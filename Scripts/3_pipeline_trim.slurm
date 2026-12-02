@@ -88,7 +88,20 @@ java -Xms"${JAVA_MIN_MEM}" -Xmx"${JAVA_MAX_MEM}" -jar "$TRIMMOMATIC_JAR" PE \
   -threads "$THREADS" \
   "$read1" "$read2" \
   "$OUT_PAIRED_1" "$OUT_UNPAIRED_1" "$OUT_PAIRED_2" "$OUT_UNPAIRED_2" \
+# 1. Remove Illumina adapter sequences using the reference FASTA file stored in $CLIP
+#    - 2  (seedMismatches): allows up to 2 mismatches when matching the initial adapter seed.
+#    - 30 (palindromeClipThreshold): alignment score threshold for detecting adapter read-through in overlapping paired-end reads.
+#    - 10 (simpleClipThreshold): minimum alignment score (~17 bp match) to clip adapters in single reads.
   ILLUMINACLIP:"$CLIP":2:30:10 \
+
+# 2. Trim low-quality regions using a 5-base sliding window from the 5' to 3' end
+#    - 5  (windowSize): scans across 5 consecutive bases at a time.
+#    - 20 (requiredQuality): clips the rest of the read as soon as the average Phred score within the window drops below Q20.
+  SLIDINGWINDOW:5:20 \
+
+# 3. Discard short residual reads left over after adapter and quality trimming
+#    - 50 (length): drops any read whose final length is shorter than 50 bp to avoid ambiguous short fragments during assembly.
+  MINLEN:50 \
   SLIDINGWINDOW:5:20 \
   MINLEN:50 \
   > "$sample_log" 2>&1

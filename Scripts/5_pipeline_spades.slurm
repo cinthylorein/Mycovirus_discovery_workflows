@@ -4,6 +4,8 @@
 #SBATCH --mem=64G
 #SBATCH --time=24:00:00
 
+## mem is a concenr here, be carful depending of your job
+
 set -euo pipefail
 set -x
 

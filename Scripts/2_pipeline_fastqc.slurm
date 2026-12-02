@@ -41,6 +41,7 @@ threads="${SLURM_CPUS_PER_TASK:-2}"
 
 echo "Running FastQC on: $file"
 
+
 fastqc --nogroup -q -t "$threads" -o "$FASTQC_DIR" "$file"
 
 printf "All jobs finished.\n"

@@ -1,6 +1,6 @@
 # Mycovirus discovery workflows (Slurm/HPC)
 
-This repository provides virus-discovery-characterization workflows which accept your metratranscriptomic data and can be used for virus discovery with a particular focus on **mycoviruses** (including SRA mining workflows). 
+This repository provides virus-discovery-characterization workflows which accept your metatranscriptomic data and can be used for virus discovery with a particular focus on **mycoviruses** (including SRA mining workflows). 
 The pipeline creates/uses a standardized project folder structure and a set of scripts to speed up analysis.
 
 ## Supported / tested environments
@@ -171,37 +171,37 @@ This repository contains host-aware virus-discovery-characterization approaches 
 
 Run these from `Scripts/` (each wrapper submits Slurm jobs):
 
-2. **FastQC**  
+1. **FastQC**  
    - Wrapper: `Scripts/2_pipeline_fastqc.sh`  
    - Slurm: `Scripts/2_pipeline_fastqc.slurm`  
    - Input: `$RAW_DIR`  
    - Output: `$FASTQC_DIR`
 
-3 **Trimming (Trimmomatic)**  
+2. **Trimming (Trimmomatic)**  
    - Wrapper: `Scripts/3_pipeline_trim.sh`  
    - Slurm: `Scripts/3_pipeline_trim.slurm`  
    - Input: `$RAW_DIR`  
    - Output: `$TRIM_DIR`
 
-4. **Host removal (Bowtie2)**  
+3. **Host removal (Bowtie2)**  
    - Wrapper: `Scripts/4_pipeline_bowtie2.sh`  
    - Slurm: `Scripts/4_pipeline_bowtie2_build_index.slurm`, `Scripts/4_pipeline_bowtie2.slurm`  
    - Input: `$TRIM_DIR`  
    - Output: `$MAPPING_DIR` (non-host paired reads)
 
-5. **Assembly (SPAdes / rnaviralspades)**  
+4. **Assembly (SPAdes / rnaviralspades)**  
    - Wrapper: `Scripts/5_pipeline_spades.sh`  
    - Slurm: `Scripts/5_pipeline_spades.slurm`  
    - Input: `$MAPPING_DIR`  
    - Output: `$CONTIGS_DIR/<sample>/contigs.fasta`
 
-6. **Search / annotation (BLASTx)**  
+5. **Search / annotation (BLASTx)**  
    - Wrapper: `Scripts/6_pipeline_blastx.sh`  
    - Slurm: `Scripts/6_pipeline_blastx_nr.slurm`  
    - Input: `$CONTIGS_DIR/*/contigs.fasta`  
    - Output: `$BLAST_DIR/*`
 
-7. **Summaries + plots (R)**  
+6. **Summaries + plots (R)**  
    - Wrapper: `Scripts/7_pipeline_summary_result.sh`  
    - Slurm: `Scripts/7_pipeline_summary_result.slurm`  
 
@@ -220,10 +220,10 @@ Run these from `Scripts/` (each wrapper submits Slurm jobs):
 
 ### Host-aware pipeline part 2 virus-characterization
 
-8.	ORF prediction and Traslation
-9.	Extract RdRp/Rep Amino Acid Sequences and add to Reference Mycoviral families alignments 
-10.	Multiple Sequence Alignment
-11.	Model Selection and Tree reconstruction 
+7.	ORF prediction and Translation
+8.	Extract RdRp/Rep Amino Acid Sequences and add to Reference Mycoviral families alignments 
+9.	Multiple Sequence Alignment
+10.	Model Selection and Tree reconstruction 
 
 ## HPC tips (logs, monitoring, reruns)
 
